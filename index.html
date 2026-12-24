@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12-Week Lean &amp; Strong Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2EC;--card:#FBFCF9;--ink:#14231B;--mute:#5B6B61;--line:#D5DDD3;--acc:#2447F5;--accsoft:#DDE4FF;--ok:#1F7A4D;--warm:#B8680A;--warmsoft:#FFEBCF;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1713;--card:#17231D;--ink:#E8F0EA;--mute:#93A59A;--line:#2A3A31;--acc:#8EA2FF;--accsoft:#222C5A;--ok:#5FD39A;--warm:#FFB65C;--warmsoft:#3A2A12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1713;--card:#17231D;--ink:#E8F0EA;--mute:#93A59A;--line:#2A3A31;--acc:#8EA2FF;--accsoft:#222C5A;--ok:#5FD39A;--warm:#FFB65C;--warmsoft:#3A2A12;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 64px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;margin:0;line-height:1.1}
+h1{font-size:2rem;font-weight:800}
+.sub{color:var(--mute);margin:6px 0 18px;max-width:52ch}
+.hero{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.ring{--p:0;width:84px;height:84px;border-radius:50%;flex:none;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:64px;height:64px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 1.1rem "Bricolage Grotesque",sans-serif}
+.hero p{margin:0;color:var(--mute);font-size:.95rem}.hero strong{color:var(--ink);font-size:1.05rem}
+.weeks{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:thin}
+.wk{flex:none;min-width:58px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 6px;font:inherit;cursor:pointer;text-align:center}
+.wk small{display:block;color:var(--mute);font-size:.72rem}
+.wk[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.wk[aria-pressed=true] small{color:#fff;opacity:.85}
+:root[data-theme="dark"] .wk[aria-pressed=true],:root:not([data-theme="light"]) .wk[aria-pressed=true]{color:#0F1713}
+.wk.dl{border-style:dashed;border-color:var(--warm)}
+.phase{margin:14px 0;padding:14px 16px;border-radius:16px;background:var(--accsoft)}
+.phase.dl{background:var(--warmsoft)}.phase h2{font-size:1.2rem}.phase p{margin:4px 0 0;font-size:.95rem}
+.days{display:flex;gap:6px;margin:14px 0}
+.day{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 0;font:inherit;font-weight:600;cursor:pointer;position:relative}
+.day[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.day.full::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 16px 12px}
+.card>header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 6px}
+.card h3{font-size:1.3rem}.card header span{color:var(--mute);font-size:.9rem}
+.ex{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.ex input{appearance:none;flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--mute);margin:2px 0 0;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.ex input:checked{background:var(--ok);border-color:var(--ok)}
+.ex input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ex input:focus-visible,.day:focus-visible,.wk:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ex b{display:block;font-weight:600}.ex:has(input:checked) b{text-decoration:line-through;color:var(--mute)}
+.rx{color:var(--acc);font-weight:600}.hint{display:block;color:var(--mute);font-size:.88rem}
+.rest{padding:22px 4px;color:var(--mute)}
+.log{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.log h3{font-size:1.2rem;margin-bottom:10px}.row{display:flex;gap:12px}
+label{flex:1;font-size:.9rem;color:var(--mute)}
+input[type=number]{width:100%;margin-top:4px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.tips{margin-top:18px;padding:0;list-style:none;display:grid;gap:8px}
+.tips li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.95rem}
+.foot{display:flex;justify-content:space-between;margin-top:22px;gap:10px;flex-wrap:wrap}
+button.t{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>12-week lean &amp; strong plan</h1>
+<p class="sub">Home workouts, mornings before office. Tick each exercise as you finish. Your progress saves on this device.</p>
+<section class="hero" aria-live="polite"><div class="ring" id="ring"><b id="pct">0%</b></div><div><strong id="hl">Week 1</strong><p id="hs"></p></div></section>
+<nav class="weeks" id="weeks" aria-label="Weeks"></nav>
+<section class="phase" id="phase"></section>
+<nav class="days" id="days" aria-label="Days"></nav>
+<section class="card" id="card"></section>
+<section class="log"><h3>This week’s check-in</h3><div class="row"><label>Waist at navel (cm)<input type="number" step="0.1" id="waist" inputmode="decimal"></label><label>Weight (kg)<input type="number" step="0.1" id="wt" inputmode="decimal"></label></div></section>
+<ul class="tips"><li>Missed a session? Skip it and carry on. Don’t double up. Anything above 70% of the week is a good week.</li><li>Add 2.5 kg once you hit the top reps on every set. Otherwise repeat the weight next week.</li><li>Aim for about 2,000–2,100 kcal, 110–120 g protein, 2.5–3 L water, and in bed by 10:30 PM.</li></ul>
+<div class="foot"><button class="t" id="theme">Switch theme</button><button class="t" id="reset">Clear all progress</button></div>
+</main>
+<script>
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const TITLES=["Push","Run","Legs & core","Recovery","Pull","Light full-body","Rest"];
+const RUN=["1 min jog / 2 min walk × 5","1 min jog / 1.5 min walk × 6","2 min jog / 2 min walk × 5","2 min jog / 2 min walk × 5","3 min jog / 1.5 min walk × 5","3 min jog / 1.5 min walk × 5","5 min jog / 2 min walk × 3","8 min jog / 2 min walk × 2","12 min continuous easy jog","15 min continuous easy jog","20 min continuous easy jog","20 min easy jog, then time an easy 1.5 km"];
+const PH=[["Foundation","Learn the movements and build the habit. Stop each set with about 2 reps left."],["Build","Lower each rep for 3 seconds and aim for more reps before adding weight."],["Strength and lean","Heavier sets with fewer reps. Stop with about 1 rep left."]];
+const ph=w=>w<=4?0:w<=8?1:2, dl=w=>w%4===0;
+function sets(w,acc){const p=ph(w);let s=[3,4,4][p],r=["10–15","8–12","6–10"][p];if(acc&&p>0){s=3;r=p==1?"10–12":"8–12"}if(dl(w))s=2;return s+" × "+r}
+function secs(w){return dl(w)?2:3}
+function plank(w){return secs(w)+" × "+[30,40,50][ph(w)]+" sec"}
+function plan(w,d){const m=(n,h)=>[n,sets(w,0),h||""],a=(n,h)=>[n,sets(w,1),h||""],p=ph(w);
+if(d==0)return[m("Floor press","Straight bar on the floor, lower until triceps touch the mat"),m("Shoulder press","Standing, ribs down"),m("Push-ups","Use the helper, slow lowering"),a("Lateral raises","Light dumbbells, no swinging"),a("Triceps extension","Lying on the mat, elbows still"),["Plank",plank(w),"Straight line, breathe"]];
+if(d==1)return[["Warm-up walk","5 min",""],["Intervals",RUN[w-1],"Talking pace. Slow down if you can’t chat."],["Cool-down walk","5 min",""]];
+if(d==2)return[m("Squats","Heels down. "+(p?"Pause 1 sec at the bottom":"")),m("Romanian deadlift","Hips back, flat spine"),p?a("Split squat","Rear foot on the floor"):a("Glute bridge","Squeeze at the top"),a(p?"Single-leg glute bridge":"Calf raises","Slow and controlled"),a("Calf raises"),["Dead bugs",secs(w)+" × 10 per side","Low back flat on the mat"],["Plank",plank(w),""]];
+if(d==3)return[["Easy walk","30–40 min","Outdoor if possible"],["Mobility","10 min","Hips, hamstrings, shoulders, upper back"],["Leg massager","5–10 min","Optional"]];
+if(d==4)return[m("Straight-bar row","Hinge forward, pull to the belly"),a("Single-arm dumbbell row","Elbow close to the body"),a("Reverse flyes","Light, squeeze shoulder blades"),a("Romanian deadlift or good morning","Light, back chain"),a("EZ-bar curls","No swinging"),a("Hammer curls","")];
+if(d==5)return[["Circuit, 2 rounds","Squat 12, push-up 10, row 12, plank 30 sec","Rest 60 sec between rounds"],["Optional easy jog","15–20 min","Skip it if you’re tired"]];
+return[]}
+const KEY="fit12v1";let S={done:{},log:{},week:1,day:0};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const keyOf=(w,d,i)=>w+"-"+d+"-"+i;
+const dayStat=(w,d)=>{const n=plan(w,d).length;let c=0;for(let i=0;i<n;i++)if(S.done[keyOf(w,d,i)])c++;return[c,n]};
+const weekStat=w=>{let c=0,n=0;for(let d=0;d<7;d++){const[a,b]=dayStat(w,d);c+=a;n+=b}return[c,n]};
+function render(){const w=S.week,d=S.day;
+$("weeks").innerHTML="";for(let i=1;i<=12;i++){const[c,n]=weekStat(i),b=document.createElement("button");b.className="wk"+(dl(i)?" dl":"");b.setAttribute("aria-pressed",i==w);b.innerHTML="W"+i+"<small>"+Math.round(c/n*100)+"%</small>";b.onclick=()=>{S.week=i;save();render()};$("weeks").appendChild(b)}
+const p=ph(w);$("phase").className="phase"+(dl(w)?" dl":"");
+$("phase").innerHTML="<h2>Week "+w+": "+(dl(w)?"Lighter week":PH[p][0])+"</h2><p>"+(dl(w)?"Keep the same weights but do one set fewer. Your muscles grow while you recover.":PH[p][1])+(w==12?" This is your test week, so repeat your week 1 measurements.":"")+"</p>";
+$("days").innerHTML="";DAYS.forEach((n,i)=>{const[c,t]=dayStat(w,i),b=document.createElement("button");b.className="day"+(t&&c==t?" full":"");b.setAttribute("aria-pressed",i==d);b.textContent=n;b.onclick=()=>{S.day=i;save();render()};$("days").appendChild(b)});
+const ex=plan(w,d),[c,t]=dayStat(w,d);
+let h="<header><h3>"+DAYS[d]+": "+TITLES[d]+"</h3><span>"+(t?c+" of "+t+" done":"")+"</span></header>";
+if(!ex.length)h+='<p class="rest">Full rest today. Walk if you feel like it, and keep your sleep on track.</p>';
+ex.forEach((e,i)=>{h+='<label class="ex"><input type="checkbox" data-i="'+i+'"'+(S.done[keyOf(w,d,i)]?" checked":"")+'><span><b>'+e[0]+'</b><span class="rx">'+e[1]+'</span>'+(e[2]?'<span class="hint">'+e[2]+'</span>':"")+"</span></label>"});
+$("card").innerHTML=h;
+$("card").querySelectorAll("input").forEach(x=>x.onchange=()=>{const k=keyOf(w,d,+x.dataset.i);if(x.checked)S.done[k]=1;else delete S.done[k];save();render()});
+let tc=0,tn=0;for(let i=1;i<=12;i++){const[a,b]=weekStat(i);tc+=a;tn+=b}
+const[wc,wn]=weekStat(w),pc=Math.round(wc/wn*100);$("ring").style.setProperty("--p",pc);$("pct").textContent=pc+"%";
+$("hl").textContent="Week "+w+" of 12";$("hs").textContent=wc+" of "+wn+" tasks done. Overall "+Math.round(tc/tn*100)+"% of the plan.";
+const L=S.log[w]||{};$("waist").value=L.waist||"";$("wt").value=L.wt||""}
+["waist","wt"].forEach(id=>$(id).oninput=()=>{S.log[S.week]=Object.assign(S.log[S.week]||{},{[id]:$(id).value});save()});
+$("reset").onclick=()=>{if($("reset").dataset.s){S.done={};S.log={};save();$("reset").textContent="Clear all progress";delete $("reset").dataset.s;render()}else{$("reset").dataset.s=1;$("reset").textContent="Tap again to confirm"}};
+$("theme").onclick=()=>{const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dk?"light":"dark"};
+render();
+</script>
+</body>
+</html>
